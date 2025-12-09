@@ -67,6 +67,8 @@ train_acc_log=[]
 val_acc_log=[]
 
 for epoch in range(n_epochs):
+
+    print(f'epoch{epoch+1}/{n_epochs}')
     
     time_start=time.time()
     train_loss=models.train(model,dataloader_train,loss_fn,optimizer)
