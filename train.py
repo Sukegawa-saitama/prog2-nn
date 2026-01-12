@@ -42,9 +42,14 @@ dataloader_test=torch.utils.data.DataLoader(
 #    print(label_batch.shape)
 #    break
 
+# GPUかCPUを自動的に選ぶ
+device='code' if torch.cuda.is_available() else 'cpu'
+
+
 #モデルのインスタンスを作る
 model=models.MyModel()
-
+#モデルを選んだデバイスに転送する
+model.to(device)
 
 #acc_test=models.test_accuracy(model,dataloader_test)
 #print(f'testaccuracy:{acc_test*100:.3f}%')
